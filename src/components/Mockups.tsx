@@ -93,59 +93,6 @@ export function SmartRentalsApp() {
   )
 }
 
-/* ---------- Remaining mockups ---------- */
-
-type Kind = 'Funded task' | 'Competition' | 'Client work'
-type Opp = { id: number; kind: Kind; title: string; meta: string; brief: string }
-const opps: Opp[] = [
-  { id: 1, kind: 'Funded task', title: 'Explainer on mobile-first learning', meta: '900 words, 12 days left', brief: 'Write a clear explainer for a general audience. The brief sets out the tone, sources to use and how the piece will be reviewed.' },
-  { id: 2, kind: 'Competition', title: 'Short fiction: "The last stop"', meta: 'Up to 2,000 words, 27 days left', brief: 'An open call for short fiction on a given theme. Entries are read against the published judging notes.' },
-  { id: 3, kind: 'Client work', title: 'Product descriptions for a craft shop', meta: '20 short pieces, 6 days left', brief: 'A small business needs consistent product copy. The client shares a style guide and sample items.' },
-  { id: 4, kind: 'Competition', title: 'Poetry: letters to a city', meta: 'One to three poems, 41 days left', brief: 'A poetry call with a theme and a word limit per entry, and clear terms on rights and use.' },
-  { id: 5, kind: 'Funded task', title: 'Feature on community gardens', meta: '1,400 words, 18 days left', brief: 'A reported feature with an agreed outline. The task states what is funded and when it is paid.' },
-]
-const kinds = ['All', 'Funded task', 'Competition', 'Client work'] as const
-
-export function AkanApp() {
-  const [filter, setFilter] = useState<(typeof kinds)[number]>('All')
-  const [saved, setSaved] = useState<number[]>([])
-  const [selected, setSelected] = useState(1)
-  const [demo, setDemo] = useState(false)
-  const list = opps.filter((o) => filter === 'All' || o.kind === filter)
-  const current = opps.find((o) => o.id === selected) ?? opps[0]
-  const toggle = (id: number) => setSaved((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]))
-
-  return (
-    <div className="mk mk-akan" role="group" aria-label="AKAN interface concept">
-      <div className="mk__bar"><i /><i /><i /><span className="mk__serif">AKAN</span><em>Sample listings</em></div>
-      <div className="mk__akan">
-        <div>
-          <div className="mk__filters" role="group" aria-label="Filter by kind">
-            {kinds.map((k) => <button key={k} aria-pressed={filter === k} onClick={() => setFilter(k)}>{k === 'All' ? 'All' : k === 'Funded task' ? 'Funded tasks' : k === 'Competition' ? 'Competitions' : 'Client work'}</button>)}
-          </div>
-          <ul className="mk__opps">
-            {list.map((o) => (
-              <li key={o.id} aria-current={selected === o.id ? 'true' : undefined}>
-                <button className="mk__opp" onClick={() => { setSelected(o.id); setDemo(false) }}>
-                  <strong>{o.title}</strong><small>{o.kind}. {o.meta}</small>
-                </button>
-                <button className="mk__save" aria-pressed={saved.includes(o.id)} onClick={() => toggle(o.id)} aria-label={`${saved.includes(o.id) ? 'Unsave' : 'Save'} ${o.title}`}>{saved.includes(o.id) ? 'Saved' : 'Save'}</button>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <aside className="mk__detail" aria-live="polite">
-          <small>{current.kind}</small>
-          <strong>{current.title}</strong>
-          <p>{current.brief}</p>
-          <span className="mk__meta">{current.meta}</span>
-          <button className="mk__act" onClick={() => setDemo(true)}>{demo ? 'Demo only. Nothing sent.' : 'Apply'}</button>
-        </aside>
-      </div>
-    </div>
-  )
-}
-
 export function RentPhone() {
   return (
     <div className="phone mk-rent" aria-hidden>

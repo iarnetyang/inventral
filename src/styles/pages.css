@@ -83,7 +83,6 @@
 .work__item p { color: var(--muted); max-width: 44ch; margin-top: 8px; }
 .work__thumb { height: 200px; border-radius: 18px; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; }
 .work__thumb--rent { background: radial-gradient(circle at 70% 20%, rgb(52 211 169 / 0.5), transparent 60%), #0e1a18; }
-.work__thumb--akan { background: radial-gradient(circle at 30% 20%, rgb(245 181 68 / 0.5), transparent 60%), #1a1409; }
 .work__thumb b { font: italic 600 2.4rem 'Newsreader Variable', Georgia, serif; }
 .work__thumb--rent b { font: 600 1.6rem var(--display); letter-spacing: -0.03em; }
 @media (max-width: 800px) { .work { grid-template-columns: 1fr; } .work__item--big { grid-template-columns: 1fr; } }

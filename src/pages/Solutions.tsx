@@ -46,12 +46,6 @@ export default function Solutions() {
             <p>Property and rental management: operations, tenants, rent tracking and administration.</p>
             <Link className="link" to="/smart-rentals" style={{ justifySelf: 'start' }}>See the product</Link>
           </Glass>
-          <Glass className="system" style={{ ['--acc' as string]: '#f5b544' }}>
-            <span className="pill"><i />Inventral product</span>
-            <h3>AKAN</h3>
-            <p>A platform connecting writers with funded tasks, competitions and freelance client work.</p>
-            <Link className="link" to="/akan" style={{ justifySelf: 'start' }}>See the product</Link>
-          </Glass>
           <Glass className="system">
             <span className="pill"><i />Client project</span>
             <h3>HMG Realty</h3>

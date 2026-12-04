@@ -1,5 +1,5 @@
 export type ProductStatus = 'live' | 'in-development' | 'concept'
-export type ProductKey = 'smart-rentals' | 'wifi-billing' | 'inventral-pos' | 'akan'
+export type ProductKey = 'smart-rentals' | 'wifi-billing' | 'inventral-pos'
 
 export type Product = {
   key: ProductKey
@@ -12,7 +12,7 @@ export type Product = {
   description: string
   audience: string
   features: string[]
-  preview: 'rentals' | 'wifi' | 'pos' | 'akan'
+  preview: 'rentals' | 'wifi' | 'pos'
   launchUrl: string | undefined
 }
 
@@ -60,20 +60,6 @@ export const products: Product[] = [
     features: ['Sales and receipts', 'Inventory management', 'Product and pricing control', 'Operational reporting'],
     preview: 'pos',
     launchUrl: configuredUrl(import.meta.env.VITE_INVENTRAL_POS_URL),
-  },
-  {
-    key: 'akan',
-    name: 'AKAN',
-    shortName: 'AKAN',
-    route: '/akan',
-    status: 'concept',
-    statusLabel: 'Concept · not live',
-    accent: '#f5b544',
-    description: 'A writing opportunities and competitions platform connecting writers with funded tasks, competitions and client work.',
-    audience: 'Writers, sponsors and organisations looking for a more discoverable way to share creative opportunities.',
-    features: ['Funded writing tasks', 'Writing competitions', 'Client work', 'Searchable opportunities'],
-    preview: 'akan',
-    launchUrl: configuredUrl(import.meta.env.VITE_AKAN_URL),
   },
 ]
 

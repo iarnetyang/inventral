@@ -7,7 +7,6 @@ export const routes: Route[] = [
   { path: '/smart-rentals', label: 'Smart Rentals', title: 'Smart Rentals', hint: 'Property and rental management' },
   { path: '/wifi-billing', label: 'WiFi Billing', title: 'WiFi Billing', hint: 'Hotspot and billing management' },
   { path: '/inventral-pos', label: 'Inventral POS', title: 'Inventral POS', hint: 'Point-of-sale and inventory' },
-  { path: '/akan', label: 'AKAN', title: 'AKAN', hint: 'Opportunities for writers' },
   { path: '/projects', label: 'Projects', title: 'Projects', hint: 'Client work and case studies' },
   { path: '/about', label: 'About', title: 'About us', hint: 'Who we are and what we believe' },
   { path: '/team', label: 'Team', title: 'Our team', hint: 'The founding team' },

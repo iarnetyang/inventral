@@ -40,12 +40,6 @@ export default function Projects() {
                   <div><span className="pill" style={{ ['--acc' as string]: '#34d3a9' }}><i />Inventral product</span><h3 style={{ marginTop: 14 }}>Smart Rentals</h3><p>Property and rental management.</p></div>
                 </Glass>
               </Link>
-              <Link to="/akan" style={{ textDecoration: 'none' }}>
-                <Glass className="work__item">
-                  <div className="work__thumb work__thumb--akan"><b>AKAN</b></div>
-                  <div><span className="pill" style={{ ['--acc' as string]: '#f5b544' }}><i />Inventral product</span><h3 style={{ marginTop: 14 }}>AKAN</h3><p>Opportunities and competitions for writers.</p></div>
-                </Glass>
-              </Link>
             </>
           )}
         </div>

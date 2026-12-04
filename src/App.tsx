@@ -11,7 +11,6 @@ import Team from './pages/Team'
 import Solutions from './pages/Solutions'
 import Products from './pages/Products'
 import SmartRentals from './pages/SmartRentals'
-import Akan from './pages/Akan'
 import Projects from './pages/Projects'
 import Research from './pages/Research'
 import Contact from './pages/Contact'
@@ -61,7 +60,6 @@ export default function App() {
               <Route path="/solutions" element={<Solutions />} />
               <Route path="/products" element={<Products />} />
               <Route path="/smart-rentals" element={<SmartRentals />} />
-              <Route path="/akan" element={<Akan />} />
               <Route path="/wifi-billing" element={<ProductDetail pathname="/wifi-billing" />} />
               <Route path="/inventral-pos" element={<ProductDetail pathname="/inventral-pos" />} />
               <Route path="/projects" element={<Projects />} />

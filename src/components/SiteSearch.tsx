@@ -12,7 +12,7 @@ type SearchItem = {
 const items: SearchItem[] = [
   ...routes.map((route) => ({
     ...route,
-    keywords: `${route.label} ${route.hint} ${route.path === '/smart-rentals' ? 'rent property tenants landlords housing dashboard' : ''} ${route.path === '/akan' ? 'writers opportunities publishing creative' : ''}`,
+    keywords: `${route.label} ${route.hint} ${route.path === '/smart-rentals' ? 'rent property tenants landlords housing dashboard' : ''}`,
   })),
   { path: '/contact?product=wifi-billing', label: 'Wi-Fi billing', hint: 'Ask about our in-house billing system', keywords: 'internet hotspot payments billing connectivity' },
   { path: '/contact?product=pos', label: 'POS system', hint: 'Ask about our point-of-sale system', keywords: 'sales retail inventory point of sale business' },

@@ -1,6 +1,6 @@
-import { SmartRentalsApp, AkanApp } from './Mockups'
+import { SmartRentalsApp } from './Mockups'
 
-type PreviewKind = 'rentals' | 'wifi' | 'pos' | 'akan'
+type PreviewKind = 'rentals' | 'wifi' | 'pos'
 
 function WifiPreview() {
   return (
@@ -35,7 +35,6 @@ function PosPreview() {
 
 export default function ProductPreview({ kind }: { kind: PreviewKind }) {
   if (kind === 'rentals') return <SmartRentalsApp />
-  if (kind === 'akan') return <AkanApp />
   if (kind === 'wifi') return <WifiPreview />
   return <PosPreview />
 }

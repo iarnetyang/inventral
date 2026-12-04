@@ -66,7 +66,7 @@ export default function Header() {
           <nav className="nav" aria-label="Main">
             {primaryNav.map((p) => {
               const r = routes.find((x) => x.path === p)!
-              return <Link key={p} to={p} aria-current={pathname === p || (p === '/products' && (pathname === '/smart-rentals' || pathname === '/akan')) ? 'page' : undefined}>{r.label}</Link>
+              return <Link key={p} to={p} aria-current={pathname === p || (p === '/products' && pathname === '/smart-rentals') ? 'page' : undefined}>{r.label}</Link>
             })}
           </nav>
           <div className="header__end">
