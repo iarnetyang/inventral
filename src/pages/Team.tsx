@@ -15,7 +15,7 @@ export default function Team() {
           {team.map((p, i) => (
             <li key={i} style={{ display: 'contents' }}>
               <Glass spot={!p.placeholder} className={`person ${i === 0 ? 'person--lead' : 'person--sm'}${p.placeholder ? ' person--ph' : ''}`}>
-                <div className={`portrait${p.placeholder ? ' portrait--empty' : ''}`} aria-hidden>
+                <div className={`portrait${i === 0 ? ' portrait--lead' : ''}${p.placeholder ? ' portrait--empty' : ''}`} aria-hidden>
                   {p.photo ? <img src={p.photo} alt="" /> : <span>{p.placeholder ? '+' : initials(p.name)}</span>}
                 </div>
                 <div>

@@ -48,6 +48,7 @@
 .person--ph { border-style: dashed; background: rgb(255 255 255 / 0.015); }
 .person--ph h3, .person--ph small { color: var(--dim); }
 @media (max-width: 1000px) { .team { grid-template-columns: 1fr 1fr; } .person--lead, .person--sm { grid-column: span 1; grid-row: auto; } .person--lead { grid-column: 1 / -1; grid-template-rows: auto; } .person--lead .portrait { aspect-ratio: 16 / 9; min-height: 0; } }
+@media (max-width: 560px) { .person--lead .portrait--lead { aspect-ratio: 1 / 1; } .person--lead .portrait--lead img { object-fit: contain; background: #0f0d18; } }
 @media (max-width: 560px) { .team { grid-template-columns: 1fr; } }
 .faces { display: flex; }
 .faces .portrait--sm { width: 84px; margin-right: -14px; border: 3px solid var(--void); border-radius: 50%; }
