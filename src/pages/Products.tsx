@@ -1,58 +1,59 @@
 import { Link } from 'react-router-dom'
 import Button from '../components/Button'
 import Glass from '../components/Glass'
-import { SmartRentalsApp } from '../components/Mockups'
+import ProductPreview from '../components/ProductPreview'
+import { products } from '../data/products'
 
 export default function Products() {
   return (
     <>
-      <section className="phead wrap">
-        <h1 className="metal">Products we conceive, build and own.</h1>
-        <p className="lede">Our portfolio includes a product concept and in-house business systems. Smart Rentals is a concept with sample data; the Wi-Fi billing and POS systems are ours, with their feature and availability details still being confirmed.</p>
-      </section>
-
-      <section className="wrap" style={{ paddingBottom: 'clamp(40px,6vw,90px)' }}>
-        <div className="showrow" style={{ ['--acc' as string]: '#34d3a9' }}>
-          <div className="showrow__text">
-            <span className="pill"><i />Product concept · not live</span>
-            <h2 className="metal">Smart Rentals</h2>
-            <p>A property and rental management platform designed to simplify property operations, tenant management, rent tracking and administration.</p>
-            <ul><li>Property operations</li><li>Tenant management</li><li>Rent tracking</li><li>Administration</li></ul>
-            <div className="row"><Button to="/smart-rentals">Explore Smart Rentals</Button><Button to="/contact?product=smart-rentals" variant="ghost">Discuss the concept</Button></div>
-          </div>
-          <div className="pp-stage" style={{ ['--accglow' as string]: 'rgb(52 211 169 / 0.28)' }}><SmartRentalsApp /></div>
+      <section className="phead wrap products-hero">
+        <p className="eyebrow">Inventral Tech Products</p>
+        <h1 className="metal">Software products we conceive, build and own.</h1>
+        <p className="lede">Independent products for practical problems across property, connectivity, commerce and creative work. Each application has its own roadmap, infrastructure and deployment.</p>
+        <div className="products-hero__legend" aria-label="Product status legend">
+          <span><i className="status-dot status-dot--live" />Live</span>
+          <span><i className="status-dot status-dot--development" />In development</span>
+          <span><i className="status-dot status-dot--concept" />Concept</span>
         </div>
-
       </section>
 
-      <section className="section wrap" style={{ paddingTop: 0 }}>
+      <section className="section wrap products-grid-section" style={{ paddingTop: 0 }}>
+        <div className="products-grid">
+          {products.map((product) => (
+            <article key={product.key} className="product-card" style={{ ['--product-accent' as string]: product.accent }}>
+              <div className="product-card__preview"><ProductPreview kind={product.preview} /></div>
+              <div className="product-card__body">
+                <span className="pill"><i />{product.statusLabel}</span>
+                <h2 className="metal">{product.name}</h2>
+                <p>{product.description}</p>
+                <ul className="product-card__features">{product.features.slice(0, 3).map((feature) => <li key={feature}>{feature}</li>)}</ul>
+                <div className="row product-card__actions">
+                  <Button to={product.route}>Explore product</Button>
+                  {product.launchUrl ? <a className="btn btn--ghost" href={product.launchUrl} target="_blank" rel="noreferrer">Launch application ↗</a> : <button className="btn btn--ghost" type="button" disabled title="Application URL not configured yet">Launch application</button>}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section wrap products-principles" style={{ paddingTop: 0 }}>
         <div className="section-head section-head--split">
-          <h2 className="metal">In-house business systems.</h2>
-          <p>These systems are part of Inventral Tech's product portfolio. We are filling in the product names, feature lists and current availability before making more detailed claims.</p>
+          <h2 className="metal">Separate products. One standard.</h2>
+          <p>These applications are not merged into the company website. They remain independent projects with their own databases, authentication, backends and deployments.</p>
         </div>
-        <div className="systems systems--two">
-          <Glass spot={false} className="system">
-            <span className="pill"><i />In-house product · details to confirm</span>
-            <h3>Wi-Fi Billing System</h3>
-            <p>Inventral Tech's own system for Wi-Fi billing. Product features, integrations and access or deployment options are still to be documented.</p>
-            <Button to="/contact?product=wifi-billing" variant="ghost">Ask about Wi-Fi billing</Button>
-          </Glass>
-          <Glass spot={false} className="system">
-            <span className="pill"><i />In-house product · details to confirm</span>
-            <h3>Point-of-Sale (POS)</h3>
-            <p>Inventral Tech's own point-of-sale system. Its feature set, supported business types and access or deployment options are still to be documented.</p>
-            <Button to="/contact?product=pos" variant="ghost">Ask about the POS system</Button>
-          </Glass>
+        <div className="systems systems--three">
+          <Glass spot={false} className="system"><h3>Focused products</h3><p>Each product has a clear audience, workflow and roadmap instead of trying to be everything at once.</p></Glass>
+          <Glass spot={false} className="system"><h3>Independent infrastructure</h3><p>Product applications can evolve, scale and deploy separately from the Inventral Tech marketing site.</p></Glass>
+          <Glass spot={false} className="system"><h3>Honest status</h3><p>We label live, in-development and concept products clearly, without presenting unfinished software as available.</p></Glass>
         </div>
       </section>
 
       <section className="section wrap">
         <Glass spot={false} className="status" style={{ ['--acc' as string]: 'var(--p-hi)' }}>
-          <div>
-            <h3>Client projects are listed separately.</h3>
-            <p>Work we build for clients, like HMG Realty, belongs to those clients. You will find it under <Link className="link" to="/projects">Projects</Link>.</p>
-          </div>
-          <div className="row"><Button to="/projects" variant="ghost">See projects</Button></div>
+          <div><h3>Looking for a product partnership?</h3><p>Tell us which workflow you want to improve, or ask for a walkthrough of one of our product concepts.</p></div>
+          <div className="row"><Button to="/contact">Start a conversation</Button><Link className="btn btn--ghost" to="/projects">See client projects</Link></div>
         </Glass>
       </section>
     </>

@@ -16,6 +16,7 @@ import Projects from './pages/Projects'
 import Research from './pages/Research'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
+import ProductDetail from './pages/ProductDetail'
 import WhatsAppFloat from './components/WhatsAppFloat'
 import Seo from './components/Seo'
 
@@ -61,6 +62,8 @@ export default function App() {
               <Route path="/products" element={<Products />} />
               <Route path="/smart-rentals" element={<SmartRentals />} />
               <Route path="/akan" element={<Akan />} />
+              <Route path="/wifi-billing" element={<ProductDetail pathname="/wifi-billing" />} />
+              <Route path="/inventral-pos" element={<ProductDetail pathname="/inventral-pos" />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/research" element={<Research />} />
               <Route path="/contact" element={<Contact />} />

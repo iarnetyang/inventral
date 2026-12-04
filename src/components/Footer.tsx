@@ -56,8 +56,8 @@ export default function Footer() {
           <h4>Explore</h4>
           <Link to="/smart-rentals">Smart Rentals</Link>
           <Link to="/akan">AKAN</Link>
-          <Link to="/contact?product=wifi-billing">Wi-Fi billing</Link>
-          <Link to="/contact?product=pos">POS system</Link>
+          <Link to="/wifi-billing">WiFi Billing</Link>
+          <Link to="/inventral-pos">Inventral POS</Link>
         </nav>
 
         <div className="footer__col footer__connect">
