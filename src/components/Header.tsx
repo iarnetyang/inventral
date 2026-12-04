@@ -5,6 +5,7 @@ import { primaryNav, routes } from '../lib/routes'
 import Logo from './Logo'
 import Button from './Button'
 import SiteSearch from './SiteSearch'
+import ThemeToggle from './ThemeToggle'
 
 const focusable = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
@@ -70,6 +71,7 @@ export default function Header() {
             })}
           </nav>
           <div className="header__end">
+            <ThemeToggle />
             <SiteSearch />
             <Button to="/contact" small className="header__cta">Start a project</Button>
             <button
