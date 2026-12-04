@@ -10,16 +10,16 @@ export const services: Service[] = [
   { id: 'research', name: 'Research & Innovation', line: 'Early experiments on what may matter next.', body: 'Small, honest experiments with emerging technology. Some become products, some become lessons, all of them inform the work we do for clients.', tags: ['Prototyping', 'Emerging technology', 'Feasibility studies'] },
 ]
 
-export type Person = { name: string; role: string; bio: string; placeholder?: boolean }
+export type Person = { name: string; role: string; bio: string; photo?: string; placeholder?: boolean }
 
 /**
- * Five founding team profiles. Only Iarn Etyang's details are confirmed.
+ * Five founding team profiles. Confirmed profiles include Iarn Etyang, Warren Okong'o and Humphrey Omukaga.
  * Replace each placeholder entry with real details (and remove `placeholder`).
  */
 export const team: Person[] = [
-  { name: 'Iarn Etyang', role: 'Founder and Chief Executive Officer', bio: 'Iarn leads Inventral Tech and sets its direction across both sides of the company: the technology it builds for clients and the products it develops for itself.' },
-  { name: 'Founding team member', role: 'Role to be added', bio: 'Profile coming soon.', placeholder: true },
-  { name: 'Founding team member', role: 'Role to be added', bio: 'Profile coming soon.', placeholder: true },
+  { name: 'Iarn Etyang', role: 'Founder and Chief Executive Officer', bio: 'Iarn leads Inventral Tech and sets its direction across both sides of the company: the technology it builds for clients and the products it develops for itself.', photo: '/iarn-etyang.png' },
+  { name: "Warren Okong'o", role: 'Front-end Developer', bio: 'Warren builds the interfaces that make Inventral Tech’s websites and digital products clear, responsive and useful.', photo: '/warren-okongo.jpg' },
+  { name: 'Humphrey Omukaga', role: 'Marketing Lead', bio: 'Humphrey leads the marketing work that helps Inventral Tech communicate its ideas, products and solutions clearly.', photo: '/humphrey-omukaga.jpg' },
   { name: 'Founding team member', role: 'Role to be added', bio: 'Profile coming soon.', placeholder: true },
   { name: 'Founding team member', role: 'Role to be added', bio: 'Profile coming soon.', placeholder: true },
 ]

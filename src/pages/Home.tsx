@@ -150,7 +150,9 @@ export default function Home() {
           </div>
           <div className="faces" aria-hidden style={{ justifySelf: 'end', paddingLeft: 14 }}>
             {team.map((p, n) => (
-              <div key={n} className="portrait portrait--sm"><span>{p.placeholder ? '+' : p.name.split(' ').map((w) => w[0]).join('')}</span></div>
+              <div key={n} className="portrait portrait--sm">
+                {p.photo ? <img src={p.photo} alt="" /> : <span>{p.placeholder ? '+' : p.name.split(' ').map((w) => w[0]).join('')}</span>}
+              </div>
             ))}
           </div>
         </Glass>

@@ -68,7 +68,7 @@ export default function About() {
 
       <section className="section wrap" style={{ paddingTop: 0 }}>
         <Glass className="lead">
-          <div className="portrait portrait--sm" aria-hidden><span>IE</span></div>
+          <div className="portrait portrait--sm" aria-hidden><img src="/iarn-etyang.png" alt="" /></div>
           <div>
             <h3>Led by Iarn Etyang, Founder and CEO</h3>
             <p>Iarn sets the direction for both sides of Inventral Tech: the technology it builds for clients and the products it develops for itself.</p>

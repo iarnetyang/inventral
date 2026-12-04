@@ -1,23 +1,57 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { primaryNav, routes } from '../lib/routes'
 import Logo from './Logo'
 import Button from './Button'
 
+const focusable = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
 export default function Header() {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const previousFocus = useRef<HTMLElement | null>(null)
 
   useEffect(() => setOpen(false), [pathname])
 
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+
+    previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const menu = menuRef.current
+    const first = menu?.querySelector<HTMLElement>(focusable)
+    first?.focus()
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        setOpen(false)
+        return
+      }
+      if (e.key !== 'Tab' || !menu) return
+      const items = Array.from(menu.querySelectorAll<HTMLElement>(focusable))
+      if (!items.length) return
+      const firstItem = items[0]
+      const lastItem = items[items.length - 1]
+      if (e.shiftKey && document.activeElement === firstItem) {
+        e.preventDefault()
+        lastItem.focus()
+      } else if (!e.shiftKey && document.activeElement === lastItem) {
+        e.preventDefault()
+        firstItem.focus()
+      }
+    }
+
     document.addEventListener('keydown', onKey)
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev }
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prev
+      previousFocus.current?.focus()
+    }
   }, [open])
 
   return (
@@ -36,7 +70,14 @@ export default function Header() {
           </nav>
           <div className="header__end">
             <Button to="/contact" small className="header__cta">Start a project</Button>
-            <button className="menu-btn" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((v) => !v)}>
+            <button
+              ref={triggerRef}
+              className="menu-btn"
+              aria-expanded={open}
+              aria-controls="site-menu"
+              aria-label={open ? 'Close site menu' : 'Open site menu'}
+              onClick={() => setOpen((v) => !v)}
+            >
               <span className="menu-btn__bars" aria-hidden />
               <span className="menu-btn__label">{open ? 'Close' : 'Menu'}</span>
             </button>
@@ -46,7 +87,19 @@ export default function Header() {
 
       <AnimatePresence>
         {open && (
-          <motion.div id="site-menu" className="sheet" role="dialog" aria-label="Site menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+          <motion.div
+            ref={menuRef}
+            id="site-menu"
+            className="sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false) }}
+          >
             <div className="sheet__grid">
               <nav className="sheet__links" aria-label="All pages">
                 {routes.map((r, i) => (

@@ -55,6 +55,9 @@ export default function Contact() {
 
   const reset = () => { setData(initialData); setState('idle'); setErrors([]) }
   const err = (cond: boolean) => (errors.length && cond ? true : undefined)
+  const nameError = errors.find((message) => message.startsWith('Enter your name.'))
+  const emailError = errors.find((message) => message.startsWith('Enter an email address'))
+  const messageError = errors.find((message) => message.startsWith('Tell us a little more'))
 
   return (
     <>
@@ -83,6 +86,7 @@ export default function Contact() {
                 <li><span>Calls / WhatsApp</span><span><a className="link" href="tel:+254754787040">0754787040</a> · <a className="link" href="https://wa.me/254754787040" target="_blank" rel="noopener noreferrer">WhatsApp</a></span></li>
                 <li><span>Office</span><span>Nairobi, Kenya</span></li>
               </ul>
+              <a className="btn btn--whatsapp" href="https://wa.me/254754787040" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
             </div>
           </aside>
 
@@ -100,8 +104,16 @@ export default function Contact() {
                   <button type="button" aria-pressed={business} onClick={() => setData((d) => ({ ...d, kind: 'business' }))}>Business inquiry</button>
                 </div>
                 <div className="form__grid">
-                  <div className="field"><label htmlFor="f-name">Your name</label><input id="f-name" value={data.name} onChange={set('name')} autoComplete="name" placeholder="Full name" aria-invalid={err(!data.name.trim())} /></div>
-                  <div className="field"><label htmlFor="f-email">Email</label><input id="f-email" type="email" value={data.email} onChange={set('email')} autoComplete="email" placeholder="name@example.com" aria-invalid={err(!/^\S+@\S+\.\S+$/.test(data.email))} /></div>
+                  <div className="field">
+                    <label htmlFor="f-name">Your name</label>
+                    <input id="f-name" value={data.name} onChange={set('name')} autoComplete="name" placeholder="Full name" aria-invalid={err(!data.name.trim())} aria-describedby={nameError ? 'f-name-error' : undefined} />
+                    {nameError && <span className="field__error" id="f-name-error">{nameError}</span>}
+                  </div>
+                  <div className="field">
+                    <label htmlFor="f-email">Email</label>
+                    <input id="f-email" type="email" value={data.email} onChange={set('email')} autoComplete="email" placeholder="name@example.com" aria-invalid={err(!/^\S+@\S+\.\S+$/.test(data.email))} aria-describedby={emailError ? 'f-email-error' : undefined} />
+                    {emailError && <span className="field__error" id="f-email-error">{emailError}</span>}
+                  </div>
                   <div className="field field--full"><label htmlFor="f-org">Organisation (optional)</label><input id="f-org" value={data.organisation} onChange={set('organisation')} autoComplete="organization" placeholder="Company or project name" /></div>
                   <div className="field field--full">
                     <fieldset>
@@ -113,7 +125,11 @@ export default function Contact() {
                       </div>
                     </fieldset>
                   </div>
-                  <div className="field field--full"><label htmlFor="f-msg">{business ? 'Tell us what you have in mind' : 'The problem you want solved'}</label><textarea id="f-msg" value={data.message} onChange={set('message')} placeholder="A few sentences is plenty." aria-invalid={err(data.message.trim().length < 10)} /></div>
+                  <div className="field field--full">
+                    <label htmlFor="f-msg">{business ? 'Tell us what you have in mind' : 'The problem you want solved'}</label>
+                    <textarea id="f-msg" value={data.message} onChange={set('message')} placeholder="A few sentences is plenty." aria-invalid={err(data.message.trim().length < 10)} aria-describedby={messageError ? 'f-msg-error' : undefined} />
+                    {messageError && <span className="field__error" id="f-msg-error">{messageError}</span>}
+                  </div>
                 </div>
                 {submitError && <div className="form__errors" role="alert">{submitError}</div>}
                 {errors.length > 0 && (

@@ -2,51 +2,77 @@ import { Link, useLocation } from 'react-router-dom'
 import Button from './Button'
 import Glass from './Glass'
 
+const whatsappUrl = 'https://wa.me/254754787040'
+
 export default function Footer() {
   const { pathname } = useLocation()
   return (
     <footer className="footer">
       {pathname !== '/contact' && (
-        <div className="wrap" style={{ paddingTop: 'clamp(40px,6vw,90px)' }}>
+        <div className="wrap footer__cta-wrap">
           <Glass spot={false} className="cta-band">
             <div>
+              <span className="pill"><i />Start a conversation</span>
               <h2 className="metal">Have a problem worth solving?</h2>
-              <p className="lede" style={{ marginTop: 18 }}>Tell us what you are trying to build or fix. We will reply with questions, not a sales pitch.</p>
+              <p className="lede">Tell us what you are trying to build or fix. We will reply with questions, not a sales pitch.</p>
             </div>
             <div className="row">
-              <Button to="/contact">Start a project</Button>
-              <Button to="/contact" variant="ghost">Business inquiries</Button>
+              <Button to="/contact">Tell us about your project</Button>
+              <a className="btn btn--whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
             </div>
           </Glass>
         </div>
       )}
+
       <div className="wrap footer__top">
         <div className="footer__brand">
-          <Link to="/" className="brand" aria-label="Inventral Tech, home"><img src="/inventral-logo-1200.png" className="footer__logo" alt="" width={220} height={147} /></Link>
+          <Link to="/" className="brand" aria-label="Inventral Tech, home">
+            <img src="/inventral-logo-1200.png" className="footer__logo" alt="Inventral Tech" width={220} height={147} />
+          </Link>
+          <p className="footer__tag">Software, digital products and useful technology for Africa's future.</p>
+          <div className="footer__contact">
+            <a href="mailto:inventraltech@gmail.com">inventraltech@gmail.com</a>
+            <a href="tel:+254754787040">0754787040</a>
+            <span>Nairobi, Kenya</span>
+          </div>
         </div>
+
         <nav className="footer__col" aria-label="Company">
           <h4>Company</h4>
-          <Link to="/about">About</Link><Link to="/team">Team</Link><Link to="/research">Research &amp; Innovation</Link><Link to="/contact">Contact</Link>
+          <Link to="/about">About us</Link>
+          <Link to="/team">Team</Link>
+          <Link to="/research">Research &amp; Innovation</Link>
+          <Link to="/contact">Contact</Link>
         </nav>
-        <nav className="footer__col" aria-label="Work">
-          <h4>Work</h4>
-          <Link to="/solutions">Solutions</Link><Link to="/products">Products</Link><Link to="/projects">Projects</Link>
+
+        <nav className="footer__col" aria-label="What we do">
+          <h4>What we do</h4>
+          <Link to="/solutions">Solutions</Link>
+          <Link to="/products">Products</Link>
+          <Link to="/projects">Projects</Link>
         </nav>
-        <nav className="footer__col" aria-label="Products">
-          <h4>Products</h4>
+
+        <nav className="footer__col" aria-label="Explore">
+          <h4>Explore</h4>
           <Link to="/smart-rentals">Smart Rentals</Link>
+          <Link to="/akan">AKAN</Link>
+          <Link to="/contact?product=wifi-billing">Wi-Fi billing</Link>
+          <Link to="/contact?product=pos">POS system</Link>
         </nav>
-        <nav className="footer__col" aria-label="Social media">
-          <h4>Follow us</h4>
+
+        <div className="footer__col footer__connect">
+          <h4>Connect</h4>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a href="https://www.tiktok.com/@inventral.tech" target="_blank" rel="noopener noreferrer">TikTok</a>
           <a href="https://www.facebook.com/inventraltech" target="_blank" rel="noopener noreferrer">Facebook</a>
-          <a href="https://wa.me/254754787040" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-        </nav>
+          <a className="link" href="mailto:inventraltech@gmail.com">Send us an email</a>
+        </div>
       </div>
-      <p className="footer__big" aria-hidden>INVENTRAL</p>
+
       <div className="wrap footer__base">
         <span>© {new Date().getFullYear()} Inventral Tech</span>
         <span>Founded and led by Iarn Etyang</span>
+        <a href="#main" className="footer__top-link">Back to top ↑</a>
       </div>
     </footer>
   )

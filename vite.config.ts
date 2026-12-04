@@ -6,4 +6,7 @@ import { viteSingleFile } from 'vite-plugin-singlefile'
 export default defineConfig(({ mode }) => ({
   plugins: [react(), ...(mode === 'preview' ? [viteSingleFile()] : [])],
   build: { outDir: mode === 'preview' ? 'dist-preview' : 'dist' },
+  preview: {
+    allowedHosts: ['4173-ikfgzf683uegvggig2piu-551c2b5c.us5.manus.computer'],
+  },
 }))

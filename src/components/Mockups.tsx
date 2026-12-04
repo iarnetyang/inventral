@@ -35,10 +35,10 @@ export function SmartRentalsApp() {
       <div className="mk__body">
         <div className="mk__side" role="tablist" aria-label="Smart Rentals sections">
           {tabs.map((t) => (
-            <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}</button>
+            <button key={t} id={`rent-tab-${t.toLowerCase()}`} role="tab" aria-selected={tab === t} aria-controls="rent-panel" onClick={() => setTab(t)}>{t}</button>
           ))}
         </div>
-        <div className="mk__main" role="tabpanel">
+        <div className="mk__main" id="rent-panel" role="tabpanel" aria-labelledby={`rent-tab-${tab.toLowerCase()}`}>
           {tab === 'Overview' && (
             <>
               <div className="mk__stats">
@@ -93,19 +93,7 @@ export function SmartRentalsApp() {
   )
 }
 
-export function RentPhone() {
-  return (
-    <div className="phone mk-rent" aria-hidden>
-      <div className="phone__notch" />
-      <strong>This month</strong>
-      {initialUnits.slice(0, 4).map((u) => (
-        <div key={u.id} className="phone__row"><span>Unit {u.id}</span><span className={`chip chip--${u.status}`}>{label[u.status]}</span></div>
-      ))}
-    </div>
-  )
-}
-
-/* ---------- AKAN: interactive concept with sample listings ---------- */
+/* ---------- Remaining mockups ---------- */
 
 type Kind = 'Funded task' | 'Competition' | 'Client work'
 type Opp = { id: number; kind: Kind; title: string; meta: string; brief: string }
@@ -158,7 +146,17 @@ export function AkanApp() {
   )
 }
 
-/* ---------- HMG Realty: illustrative recreation (client work) ---------- */
+export function RentPhone() {
+  return (
+    <div className="phone mk-rent" aria-hidden>
+      <div className="phone__notch" />
+      <strong>This month</strong>
+      {initialUnits.slice(0, 4).map((u) => (
+        <div key={u.id} className="phone__row"><span>Unit {u.id}</span><span className={`chip chip--${u.status}`}>{label[u.status]}</span></div>
+      ))}
+    </div>
+  )
+}
 
 export function HmgSite() {
   const cards = [

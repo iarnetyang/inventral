@@ -16,6 +16,7 @@ import Projects from './pages/Projects'
 import Research from './pages/Research'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
+import WhatsAppFloat from './components/WhatsAppFloat'
 
 export default function App() {
   const location = useLocation()
@@ -31,6 +32,7 @@ export default function App() {
       <Loader />
       <button className="skip" onClick={() => document.getElementById('main')?.focus()}>Skip to content</button>
       <Header />
+      <WhatsAppFloat />
       {!reduce && (
         <motion.div
           key={`sweep-${location.pathname}`}

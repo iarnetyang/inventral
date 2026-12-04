@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import type { PointerEvent } from 'react'
+import type { KeyboardEvent, PointerEvent } from 'react'
 import Button from '../components/Button'
 import Glass from '../components/Glass'
 import Reveal from '../components/Reveal'
@@ -29,18 +29,27 @@ function SensorLab() {
     const r = e.currentTarget.getBoundingClientRect()
     setHub({ x: e.clientX - r.left, y: e.clientY - r.top })
   }
+  const nudge = (e: KeyboardEvent<HTMLDivElement>) => {
+    const amount = 24
+    if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return
+    e.preventDefault()
+    setHub((point) => ({
+      x: Math.max(0, Math.min(w, point.x + (e.key === 'ArrowLeft' ? -amount : e.key === 'ArrowRight' ? amount : 0))),
+      y: Math.max(0, Math.min(h, point.y + (e.key === 'ArrowUp' ? -amount : e.key === 'ArrowDown' ? amount : 0))),
+    }))
+  }
   const inRange = nodes.map((n) => Math.hypot(n.x * w - hub.x, n.y * h - hub.y) <= radius)
   const count = inRange.filter(Boolean).length
   return (
     <Glass spot={false} className="lab">
-      <div className="lab__field" ref={field} onPointerMove={move} onPointerDown={move} role="img" aria-label="Illustration of a sensor network. Move across it to see which sensors a hub can hear.">
+      <div className="lab__field" ref={field} onPointerMove={move} onPointerDown={move} onKeyDown={nudge} tabIndex={0} role="img" aria-label="Illustration of a sensor network. Move across it, or use the arrow keys when focused, to see which sensors a hub can hear.">
         {nodes.map((n, i) => <span key={i} className={`lab__node${inRange[i] ? ' on' : ''}`} style={{ left: `${n.x * 100}%`, top: `${n.y * 100}%` }} />)}
         <span className="lab__range" style={{ left: hub.x, top: hub.y, width: radius * 2, height: radius * 2 }} />
         <span className="lab__hub" style={{ left: hub.x, top: hub.y }} />
       </div>
       <div className="lab__bar">
         <label>Signal range
-          <input type="range" min={60} max={260} value={radius} onChange={(e) => setRadius(Number(e.target.value))} aria-label="Signal range" />
+          <input type="range" min="60" max="260" value={radius} onChange={(e) => setRadius(Number(e.target.value))} aria-label="Signal range" />
         </label>
         <output aria-live="polite">{count} of {nodes.length} sensors in range</output>
       </div>
@@ -60,7 +69,7 @@ export default function Research() {
 
       <section className="wrap" style={{ paddingBottom: 'clamp(50px,7vw,110px)' }}>
         <SensorLab />
-        <p className="case-note">An illustration of how a sensor network listens. Move across the field. This is not a live system.</p>
+        <p className="case-note">An illustration of how a sensor network listens. Move across the field or focus it and use the arrow keys. This is not a live system.</p>
       </section>
 
       <section className="section wrap" style={{ paddingTop: 0 }}>
@@ -69,9 +78,9 @@ export default function Research() {
           <p>The things we are curious about right now. Each one starts as a question, not a product.</p>
         </Reveal>
         <div className="tabs" role="tablist" aria-label="Areas of exploration">
-          {areas.map((x) => <button key={x.id} role="tab" aria-selected={id === x.id} onClick={() => setId(x.id)}>{x.tab}</button>)}
+          {areas.map((x) => <button key={x.id} id={`research-tab-${x.id}`} role="tab" aria-selected={id === x.id} aria-controls="research-panel" onClick={() => setId(x.id)}>{x.tab}</button>)}
         </div>
-        <Glass className="focus" role="tabpanel">
+        <Glass className="focus" id="research-panel" role="tabpanel" aria-labelledby={`research-tab-${a.id}`}>
           <div>
             <h3>{a.title}</h3>
             <p style={{ fontSize: '1.25rem', color: 'var(--text)', fontFamily: 'var(--display)', letterSpacing: '-0.02em', lineHeight: 1.35 }}>{a.q}</p>
