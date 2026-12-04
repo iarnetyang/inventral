@@ -9,7 +9,7 @@ const topics = ['Software', 'Website', 'Web application', 'AI', 'IoT or automati
 const bizOptions = [
   { t: 'Partnerships', d: 'Work with us on something bigger than one project.', topic: 'Partnership' },
   { t: 'Product collaboration', d: 'Smart Rentals or a product idea of your own.', topic: 'Product collaboration' },
-  { t: 'Smart Rentals', d: 'Ask about the Smart Rentals concept; it is not live yet.', topic: 'Smart Rentals' },
+  { t: 'Smart Rentals', d: 'Ask about the live Smart Rentals application.', topic: 'Smart Rentals' },
   { t: 'Wi-Fi billing', d: 'Ask about Inventral Tech’s in-house Wi-Fi billing system.', topic: 'Wi-Fi billing' },
   { t: 'POS system', d: 'Ask about Inventral Tech’s in-house point-of-sale system.', topic: 'POS system' },
   { t: 'General and press', d: 'Questions, introductions and anything else.', topic: 'General' },

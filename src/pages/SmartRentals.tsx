@@ -2,6 +2,9 @@ import Button from '../components/Button'
 import Glass from '../components/Glass'
 import Reveal from '../components/Reveal'
 import { RentPhone, SmartRentalsApp } from '../components/Mockups'
+import { getProduct } from '../data/products'
+
+const smartRentalsUrl = getProduct('smart-rentals')?.launchUrl
 
 const features = [
   { cls: 'b-3', t: 'Property operations', d: 'A single picture of each property and its units, so you can see what is occupied and what needs attention.' },
@@ -15,14 +18,14 @@ export default function SmartRentals() {
     <div className="pp-rent">
       <section className="phead wrap pp-hero">
         <div>
-          <span className="pill pp-badge"><i />Inventral product concept · not live</span>
+          <span className="pill pp-badge"><i />Live Inventral product</span>
           <h1 className="metal">Every unit, every month, in view.</h1>
           <p className="lede">Smart Rentals is a property and rental management platform designed to simplify property operations, tenant management, rent tracking and administration.</p>
-          <div className="row"><Button to="/contact">Request a walkthrough</Button><Button to="/products" variant="ghost">All products</Button></div>
+          <div className="row"><Button to="/contact">Request a walkthrough</Button>{smartRentalsUrl && <a className="btn btn--ghost" href={smartRentalsUrl} target="_blank" rel="noreferrer">Launch application ↗</a>}<Button to="/products" variant="ghost">All products</Button></div>
         </div>
         <div className="pp-stage">
           <SmartRentalsApp />
-          <p className="case-note">Interactive interface concept with sample data. Try the Rent tab and mark a unit as paid.</p>
+          <p className="case-note">Interface preview with sample data. The live application opens separately through the Launch application button.</p>
         </div>
       </section>
 
@@ -52,7 +55,7 @@ export default function SmartRentals() {
         <Glass spot={false} className="status">
           <div>
             <h3>Where Smart Rentals stands.</h3>
-            <p>What you see here is an interface concept built with sample data, not a live product. A live demo is not available yet. If property management is a problem you want solved, we would like to hear about it.</p>
+            <p>Smart Rentals is live as an independent application. The interface preview on this page uses sample data and does not connect to the live application. If you manage properties and want to learn more, we would like to hear about it.</p>
           </div>
           <div className="row"><Button to="/contact">Talk to us</Button></div>
         </Glass>

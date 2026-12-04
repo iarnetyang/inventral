@@ -111,7 +111,7 @@ export default function Home() {
       <section className="section wrap" style={{ paddingTop: 0 }}>
         <Reveal className="section-head section-head--split">
           <h2 className="metal">Products we build and own.</h2>
-          <p>Smart Rentals is a concept shown with sample data. Our in-house portfolio also includes Wi-Fi billing and POS systems; feature and availability details are being confirmed.</p>
+          <p>Smart Rentals is live as an independent property management application. Our in-house portfolio also includes WiFi Billing and Inventral POS, which are still being developed.</p>
         </Reveal>
         <Showcase />
         <div className="row" style={{ marginTop: 30 }}><Button to="/products" variant="ghost">View all products</Button></div>
