@@ -17,6 +17,7 @@ import Research from './pages/Research'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
 import WhatsAppFloat from './components/WhatsAppFloat'
+import Seo from './components/Seo'
 
 export default function App() {
   const location = useLocation()
@@ -29,6 +30,7 @@ export default function App() {
 
   return (
     <>
+      <Seo />
       <Loader />
       <button className="skip" onClick={() => document.getElementById('main')?.focus()}>Skip to content</button>
       <Header />

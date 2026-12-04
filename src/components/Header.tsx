@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { primaryNav, routes } from '../lib/routes'
 import Logo from './Logo'
 import Button from './Button'
+import SiteSearch from './SiteSearch'
 
 const focusable = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
@@ -69,6 +70,7 @@ export default function Header() {
             })}
           </nav>
           <div className="header__end">
+            <SiteSearch />
             <Button to="/contact" small className="header__cta">Start a project</Button>
             <button
               ref={triggerRef}
