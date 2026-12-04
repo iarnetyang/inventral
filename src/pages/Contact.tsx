@@ -3,7 +3,6 @@ import type { FormEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import Button from '../components/Button'
 import Glass from '../components/Glass'
-import { submitInquiry } from '../services/inquiries'
 import type { Inquiry } from '../services/inquiries'
 
 const topics = ['Software', 'Website', 'Web application', 'AI', 'IoT or automation', 'Digital solutions', 'Research', 'Something else']
@@ -21,15 +20,27 @@ const productTopics: Record<string, string> = {
   'wifi-billing': 'Wi-Fi billing',
   pos: 'POS system',
 }
+const whatsappNumber = '254754787040'
+const contactEmail = 'inventraltech@gmail.com'
+
+function inquiryMessage(data: Inquiry) {
+  return [
+    `Hello Inventral Tech, my name is ${data.name}.`,
+    data.organisation ? `Organisation: ${data.organisation}` : '',
+    data.kind === 'business' ? 'I have a business inquiry.' : 'I have a project inquiry.',
+    data.topic ? `Topic: ${data.topic}` : '',
+    `Message: ${data.message}`,
+    `Reply email: ${data.email}`,
+  ].filter(Boolean).join('\n')
+}
 
 export default function Contact() {
   const [searchParams] = useSearchParams()
   const productTopic = productTopics[searchParams.get('product') ?? ''] ?? ''
   const initialData: Inquiry = { ...empty, kind: productTopic ? 'business' : 'project', topic: productTopic }
   const [data, setData] = useState<Inquiry>(initialData)
-  const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle')
+  const [state, setState] = useState<'idle' | 'done'>('idle')
   const [errors, setErrors] = useState<string[]>([])
-  const [submitError, setSubmitError] = useState('')
   const business = data.kind === 'business'
 
   const set = (k: keyof Inquiry) => (e: { target: { value: string } }) => setData((d) => ({ ...d, [k]: e.target.value }))
@@ -42,18 +53,13 @@ export default function Contact() {
     if (data.message.trim().length < 10) errs.push('Tell us a little more: write at least a sentence about what you need.')
     setErrors(errs)
     if (errs.length) return
-    setState('sending')
-    setSubmitError('')
-    try {
-      await submitInquiry(data)
-      setState('done')
-    } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : 'We could not submit your message. Please try again later.')
-      setState('idle')
-    }
+    setState('done')
   }
 
   const reset = () => { setData(initialData); setState('idle'); setErrors([]) }
+  const message = inquiryMessage(data)
+  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
+  const emailLink = `mailto:${contactEmail}?subject=${encodeURIComponent(`${business ? 'Business' : 'Project'} inquiry from ${data.name}`)}&body=${encodeURIComponent(message)}`
   const err = (cond: boolean) => (errors.length && cond ? true : undefined)
   const nameError = errors.find((message) => message.startsWith('Enter your name.'))
   const emailError = errors.find((message) => message.startsWith('Enter an email address'))
@@ -92,8 +98,12 @@ export default function Contact() {
 
           {state === 'done' ? (
             <Glass spot={false} className="done" id="inquiry-form" role="status">
-              <h2 className="metal">Thank you for getting in touch.</h2>
-              <p>Your inquiry has been received and saved securely.</p>
+              <h2 className="metal">Your message is ready.</h2>
+              <p>Choose WhatsApp for the quickest reply, or send the same message by email. Nothing is stored on this website.</p>
+              <div className="row">
+                <a className="btn btn--whatsapp" href={whatsappLink} target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+                <a className="btn btn--ghost" href={emailLink}>Send by email</a>
+              </div>
               <Button onClick={reset} variant="ghost">Start another</Button>
             </Glass>
           ) : (
@@ -131,13 +141,12 @@ export default function Contact() {
                     {messageError && <span className="field__error" id="f-msg-error">{messageError}</span>}
                   </div>
                 </div>
-                {submitError && <div className="form__errors" role="alert">{submitError}</div>}
                 {errors.length > 0 && (
                   <div className="form__errors" role="alert"><strong>Fix these to continue:</strong><ul>{errors.map((m) => <li key={m}>{m}</li>)}</ul></div>
                 )}
                 <div className="form__foot">
-                  <Button type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : business ? 'Send business inquiry' : 'Send project inquiry'}</Button>
-                  <small>Submitting stores your message in Inventral Tech's site database for review. You can also email inventraltech@gmail.com or call/WhatsApp 0754787040.</small>
+                  <Button type="submit">Prepare message</Button>
+                  <small>Your message will open in WhatsApp or email. You can also contact inventraltech@gmail.com or WhatsApp 0754787040 directly.</small>
                 </div>
               </form>
             </Glass>
