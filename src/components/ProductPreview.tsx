@@ -4,14 +4,14 @@ type PreviewKind = 'rentals' | 'wifi' | 'pos'
 
 function WifiPreview() {
   return (
-    <div className="product-preview product-preview--wifi" role="img" aria-label="WiFi Billing System interface preview">
-      <div className="product-preview__top"><span className="product-preview__dot" /><span className="product-preview__dot" /><span className="product-preview__dot" /><strong>WiFi Billing</strong><em>Operations</em></div>
+    <div className="product-preview product-preview--wifi" role="img" aria-label="Inventral Wi-Fi dashboard preview">
+      <div className="product-preview__top"><span className="product-preview__dot" /><span className="product-preview__dot" /><span className="product-preview__dot" /><strong>Inventral Wi-Fi</strong><em>Operations</em></div>
       <div className="product-preview__body">
-        <div className="product-preview__sidebar"><b>Overview</b><span>Subscribers</span><span>Plans</span><span>Payments</span></div>
+        <div className="product-preview__sidebar"><b>Overview</b><span>Network</span><span>Vouchers</span><span>Payments</span></div>
         <div className="product-preview__content">
-          <div className="product-preview__stats"><div><small>Active users</small><strong>248</strong></div><div><small>Today</small><strong>86%</strong></div><div><small>Revenue</small><strong>+24%</strong></div></div>
+          <div className="product-preview__stats"><div><small>Online sessions</small><strong>248</strong></div><div><small>Access success</small><strong>86%</strong></div><div><small>Collections</small><strong>+24%</strong></div></div>
           <div className="product-preview__chart"><i style={{ height: '42%' }} /><i style={{ height: '67%' }} /><i style={{ height: '54%' }} /><i style={{ height: '81%' }} /><i style={{ height: '72%' }} /><i style={{ height: '93%' }} /></div>
-          <div className="product-preview__rows"><span><b>Premium plan</b><small>Active · 124 users</small></span><span><b>Daily pass</b><small>Active · 86 users</small></span></div>
+          <div className="product-preview__rows"><span><b>Premium package</b><small>Active · 124 sessions</small></span><span><b>Daily voucher</b><small>Active · 86 sessions</small></span></div>
         </div>
       </div>
     </div>

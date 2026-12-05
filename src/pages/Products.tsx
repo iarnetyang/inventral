@@ -29,7 +29,7 @@ export default function Products() {
                 <p>{product.description}</p>
                 <ul className="product-card__features">{product.features.slice(0, 3).map((feature) => <li key={feature}>{feature}</li>)}</ul>
                 <div className="row product-card__actions">
-                  <Button to={product.route}>Explore product</Button>
+                  <Button to={product.route}>Explore Product</Button>
                   {product.launchUrl ? <a className="btn btn--ghost" href={product.launchUrl} target="_blank" rel="noreferrer">Launch application ↗</a> : <button className="btn btn--ghost" type="button" disabled title="Application URL not configured yet">Launch application</button>}
                 </div>
               </div>

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -16,6 +16,7 @@ import Research from './pages/Research'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
 import ProductDetail from './pages/ProductDetail'
+import InventralWifi from './pages/InventralWifi'
 import WhatsAppFloat from './components/WhatsAppFloat'
 import Seo from './components/Seo'
 
@@ -60,7 +61,8 @@ export default function App() {
               <Route path="/solutions" element={<Solutions />} />
               <Route path="/products" element={<Products />} />
               <Route path="/smart-rentals" element={<SmartRentals />} />
-              <Route path="/wifi-billing" element={<ProductDetail pathname="/wifi-billing" />} />
+              <Route path="/products/inventral-wifi" element={<InventralWifi />} />
+              <Route path="/wifi-billing" element={<Navigate to="/products/inventral-wifi" replace />} />
               <Route path="/inventral-pos" element={<ProductDetail pathname="/inventral-pos" />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/research" element={<Research />} />

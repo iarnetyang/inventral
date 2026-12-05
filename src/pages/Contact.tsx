@@ -10,14 +10,14 @@ const bizOptions = [
   { t: 'Partnerships', d: 'Work with us on something bigger than one project.', topic: 'Partnership' },
   { t: 'Product collaboration', d: 'Smart Rentals or a product idea of your own.', topic: 'Product collaboration' },
   { t: 'Smart Rentals', d: 'Ask about the live Smart Rentals application.', topic: 'Smart Rentals' },
-  { t: 'Wi-Fi billing', d: 'Ask about Inventral Tech’s in-house Wi-Fi billing system.', topic: 'Wi-Fi billing' },
+  { t: 'Inventral Wi-Fi', d: 'Ask about the Inventral Wi-Fi billing and network management platform.', topic: 'Inventral Wi-Fi' },
   { t: 'POS system', d: 'Ask about Inventral Tech’s in-house point-of-sale system.', topic: 'POS system' },
   { t: 'General and press', d: 'Questions, introductions and anything else.', topic: 'General' },
 ]
 const empty: Inquiry = { kind: 'project', name: '', organisation: '', email: '', topic: '', message: '' }
 const productTopics: Record<string, string> = {
   'smart-rentals': 'Smart Rentals',
-  'wifi-billing': 'Wi-Fi billing',
+  'wifi-billing': 'Inventral Wi-Fi',
   pos: 'POS system',
 }
 const whatsappNumber = '254754787040'

@@ -33,7 +33,7 @@ jobs:
       - name: Build site
         env:
           VITE_SMART_RENTALS_URL: ${{ vars.VITE_SMART_RENTALS_URL || 'https://smartrent-6xyv6lm3.manus.space/' }}
-          VITE_WIFI_BILLING_URL: ${{ vars.VITE_WIFI_BILLING_URL }}
+          VITE_WIFI_BILLING_URL: ${{ vars.VITE_WIFI_BILLING_URL || 'https://invwifi-bfytxgrn.manus.space/' }}
           VITE_INVENTRAL_POS_URL: ${{ vars.VITE_INVENTRAL_POS_URL }}
         run: npm run build
 

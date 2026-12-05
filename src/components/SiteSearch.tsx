@@ -14,7 +14,7 @@ const items: SearchItem[] = [
     ...route,
     keywords: `${route.label} ${route.hint} ${route.path === '/smart-rentals' ? 'rent property tenants landlords housing dashboard' : ''}`,
   })),
-  { path: '/contact?product=wifi-billing', label: 'Wi-Fi billing', hint: 'Ask about our in-house billing system', keywords: 'internet hotspot payments billing connectivity' },
+  { path: '/contact?product=wifi-billing', label: 'Inventral Wi-Fi', hint: 'Explore Wi-Fi billing and network management', keywords: 'internet hotspot MikroTik vouchers M-Pesa payments billing connectivity' },
   { path: '/contact?product=pos', label: 'POS system', hint: 'Ask about our point-of-sale system', keywords: 'sales retail inventory point of sale business' },
 ]
 

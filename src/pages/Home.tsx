@@ -7,6 +7,7 @@ import Reveal from '../components/Reveal'
 import Button from '../components/Button'
 import { artById } from '../components/Art'
 import { HmgSite, SmartRentalsApp } from '../components/Mockups'
+import ProductPreview from '../components/ProductPreview'
 import { process, services, team } from '../data/content'
 
 function Capabilities() {
@@ -44,6 +45,21 @@ function Showcase() {
           <SmartRentalsApp />
         </div>
       </div>
+    </div>
+  )
+}
+
+function WifiShowcase() {
+  return (
+    <div className="wifi-home-feature" style={{ ['--acc' as string]: '#60a5fa' }}>
+      <div className="wifi-home-feature__text">
+        <span className="pill"><i />Live Inventral product</span>
+        <h3>Inventral Wi-Fi</h3>
+        <p>A multi-tenant Wi-Fi billing and network management platform for hotspot businesses, ISPs and network operators.</p>
+        <ul><li>MikroTik network management</li><li>Packages, vouchers and M-Pesa access</li><li>Analytics across locations and businesses</li></ul>
+        <div className="row"><Button to="/products/inventral-wifi">Explore Inventral Wi-Fi</Button><a className="btn btn--ghost" href="https://invwifi-bfytxgrn.manus.space/" target="_blank" rel="noreferrer">Visit Platform ↗</a></div>
+      </div>
+      <div className="wifi-home-feature__preview"><ProductPreview kind="wifi" /></div>
     </div>
   )
 }
@@ -111,9 +127,10 @@ export default function Home() {
       <section className="section wrap" style={{ paddingTop: 0 }}>
         <Reveal className="section-head section-head--split">
           <h2 className="metal">Products we build and own.</h2>
-          <p>Smart Rentals is live as an independent property management application. Our in-house portfolio also includes WiFi Billing and Inventral POS, which are still being developed.</p>
+          <p>Smart Rentals and Inventral Wi-Fi are live independent applications. Our in-house portfolio also includes Inventral POS, which is still being developed.</p>
         </Reveal>
         <Showcase />
+        <WifiShowcase />
         <div className="row" style={{ marginTop: 30 }}><Button to="/products" variant="ghost">View all products</Button></div>
       </section>
 

@@ -107,6 +107,16 @@
 .psw__text li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--acc); box-shadow: 0 0 12px var(--acc); transform: translateY(-1px); }
 @media (max-width: 960px) { .psw { grid-template-columns: 1fr; } }
 
+.wifi-home-feature { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 4vw, 64px); align-items: center; margin-top: clamp(54px, 8vw, 100px); padding-top: clamp(54px, 8vw, 100px); border-top: 1px solid var(--line); }
+.wifi-home-feature__text { display: grid; gap: 20px; }
+.wifi-home-feature__text h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.wifi-home-feature__text p { color: var(--muted); max-width: 42ch; }
+.wifi-home-feature__text ul { display: grid; gap: 10px; }
+.wifi-home-feature__text li { display: flex; gap: 12px; align-items: baseline; }
+.wifi-home-feature__text li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--acc); box-shadow: 0 0 12px var(--acc); transform: translateY(-1px); }
+.wifi-home-feature__preview { min-width: 0; }
+@media (max-width: 960px) { .wifi-home-feature { grid-template-columns: 1fr; } .wifi-home-feature__preview { order: -1; } }
+
 /* Projects teaser */
 .teaser { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(24px, 4vw, 60px); }
 .teaser__text { display: grid; gap: 20px; justify-items: start; }

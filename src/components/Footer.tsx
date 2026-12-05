@@ -55,7 +55,7 @@ export default function Footer() {
         <nav className="footer__col" aria-label="Explore">
           <h4>Explore</h4>
           <Link to="/smart-rentals">Smart Rentals</Link>
-          <Link to="/wifi-billing">WiFi Billing</Link>
+          <Link to="/products/inventral-wifi">Inventral Wi-Fi</Link>
           <Link to="/inventral-pos">Inventral POS</Link>
         </nav>
 
