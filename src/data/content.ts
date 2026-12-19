@@ -13,14 +13,14 @@ export const services: Service[] = [
 export type Person = { name: string; role: string; bio: string; photo?: string; placeholder?: boolean }
 
 /**
- * Five founding team profiles. Confirmed profiles include Iarn Etyang, Warren Okong'o and Humphrey Omukaga.
+ * Five founding team profiles. Confirmed profiles include Iarn Etyang, Warren Okong'o, Humphrey Omukaga and Abigael Chepngetich.
  * Replace each placeholder entry with real details (and remove `placeholder`).
  */
 export const team: Person[] = [
   { name: 'Iarn Etyang', role: 'Founder and Chief Executive Officer', bio: 'Iarn leads Inventral Tech and sets its direction across both sides of the company: the technology it builds for clients and the products it develops for itself.', photo: '/iarn-etyang.png' },
   { name: "Warren Okong'o", role: 'Front-end Developer', bio: 'Warren builds the interfaces that make Inventral Tech’s websites and digital products clear, responsive and useful.', photo: '/warren-okongo.jpg' },
   { name: 'Humphrey Omukaga', role: 'Marketing Lead', bio: 'Humphrey leads the marketing work that helps Inventral Tech communicate its ideas, products and solutions clearly.', photo: '/humphrey-omukaga.jpg' },
-  { name: 'Founding team member', role: 'Role to be added', bio: 'Profile coming soon.', placeholder: true },
+  { name: 'Abigael Chepngetich', role: 'Front-end Developer', bio: 'Abigael helps create clear, responsive interfaces for Inventral Tech’s websites and digital products.', photo: '/abigael-chepngetich.jpeg' },
   { name: 'Founding team member', role: 'Role to be added', bio: 'Profile coming soon.', placeholder: true },
 ]
 
