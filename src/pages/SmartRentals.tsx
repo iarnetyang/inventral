@@ -2,6 +2,8 @@ import Button from '../components/Button'
 import Glass from '../components/Glass'
 import Reveal from '../components/Reveal'
 import { RentPhone, SmartRentalsApp } from '../components/Mockups'
+import LeadForm from '../components/LeadForm'
+import { trackEvent } from '../lib/analytics'
 import { getProduct } from '../data/products'
 
 const smartRentalsUrl = getProduct('smart-rentals')?.launchUrl
@@ -21,7 +23,7 @@ export default function SmartRentals() {
           <span className="pill pp-badge"><i />Live Inventral product</span>
           <h1 className="metal">Every unit, every month, in view.</h1>
           <p className="lede">Smart Rentals is a property and rental management platform designed to simplify property operations, tenant management, rent tracking and administration.</p>
-          <div className="row"><Button to="/contact">Request a walkthrough</Button>{smartRentalsUrl && <a className="btn btn--ghost" href={smartRentalsUrl} target="_blank" rel="noreferrer">Launch application ↗</a>}<Button to="/products" variant="ghost">All products</Button></div>
+          <div className="row"><Button to="/contact?product=smart-rentals&intent=demo">Request a Smart Rentals demo</Button>{smartRentalsUrl && <a className="btn btn--ghost" href={smartRentalsUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent('product_launch_click', { product: 'Smart Rentals', source: 'product_hero' })}>Launch application ↗</a>}<Button to="/products" variant="ghost">All products</Button></div>
         </div>
         <div className="pp-stage">
           <SmartRentalsApp />
@@ -52,12 +54,16 @@ export default function SmartRentals() {
       </section>
 
       <section className="section wrap" style={{ paddingTop: 0 }}>
+        <LeadForm product="Smart Rentals" prompt="See how it could simplify your property operations." />
+      </section>
+
+      <section className="section wrap" style={{ paddingTop: 0 }}>
         <Glass spot={false} className="status">
           <div>
             <h3>Where Smart Rentals stands.</h3>
             <p>Smart Rentals is live as an independent application. The interface preview on this page uses sample data and does not connect to the live application. If you manage properties and want to learn more, we would like to hear about it.</p>
           </div>
-          <div className="row"><Button to="/contact">Talk to us</Button></div>
+          <div className="row"><Button to="/contact?product=smart-rentals&intent=demo">Request a Smart Rentals demo</Button></div>
         </Glass>
       </section>
     </div>

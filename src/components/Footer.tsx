@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import Button from './Button'
 import Glass from './Glass'
+import { trackEvent } from '../lib/analytics'
 
 const whatsappUrl = 'https://wa.me/254754787040'
 
@@ -18,7 +19,7 @@ export default function Footer() {
             </div>
             <div className="row">
               <Button to="/contact">Tell us about your project</Button>
-              <a className="btn btn--whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+              <a className="btn btn--whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', { source: 'footer_cta' })}>Chat on WhatsApp</a>
             </div>
           </Glass>
         </div>
@@ -61,10 +62,10 @@ export default function Footer() {
 
         <div className="footer__col footer__connect">
           <h4>Connect</h4>
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', { source: 'footer_link' })}>WhatsApp</a>
           <a href="https://www.tiktok.com/@inventral.tech" target="_blank" rel="noopener noreferrer">TikTok</a>
           <a href="https://www.facebook.com/inventraltech" target="_blank" rel="noopener noreferrer">Facebook</a>
-          <a className="link" href="mailto:inventraltech@gmail.com">Send us an email</a>
+            <a className="link" href="mailto:inventraltech@gmail.com" onClick={() => trackEvent('email_click', { source: 'footer_link' })}>Send us an email</a>
         </div>
       </div>
 

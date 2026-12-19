@@ -15,8 +15,12 @@ import './styles/theme.css'
 import App from './App'
 import HashSync from './lib/HashSync'
 import { pathFromHash } from './lib/routes'
+import { initAnalytics, trackEvent } from './lib/analytics'
 
 const isPreview = import.meta.env.MODE === 'preview'
+
+initAnalytics(import.meta.env.VITE_GA_MEASUREMENT_ID)
+trackEvent('page_view', { page_path: window.location.pathname })
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

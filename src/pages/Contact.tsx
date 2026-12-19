@@ -4,9 +4,12 @@ import { useSearchParams } from 'react-router-dom'
 import Button from '../components/Button'
 import Glass from '../components/Glass'
 import type { Inquiry } from '../services/inquiries'
+import { trackEvent } from '../lib/analytics'
 
 const topics = ['Software', 'Website', 'Web application', 'AI', 'IoT or automation', 'Digital solutions', 'Research', 'Something else']
 const bizOptions = [
+  { t: 'Request a quote', d: 'Discuss a new software or digital project.', topic: 'Request a quote' },
+  { t: 'Book a demo', d: 'See one of Inventral Tech’s independent products.', topic: 'Book a demo' },
   { t: 'Partnerships', d: 'Work with us on something bigger than one project.', topic: 'Partnership' },
   { t: 'Product collaboration', d: 'Smart Rentals or a product idea of your own.', topic: 'Product collaboration' },
   { t: 'Smart Rentals', d: 'Ask about the live Smart Rentals application.', topic: 'Smart Rentals' },
@@ -37,7 +40,8 @@ function inquiryMessage(data: Inquiry) {
 export default function Contact() {
   const [searchParams] = useSearchParams()
   const productTopic = productTopics[searchParams.get('product') ?? ''] ?? ''
-  const initialData: Inquiry = { ...empty, kind: productTopic ? 'business' : 'project', topic: productTopic }
+  const intentTopic = searchParams.get('intent') === 'demo' ? 'Book a demo' : searchParams.get('intent') === 'quote' ? 'Request a quote' : ''
+  const initialData: Inquiry = { ...empty, kind: productTopic || intentTopic ? 'business' : 'project', topic: productTopic || intentTopic }
   const [data, setData] = useState<Inquiry>(initialData)
   const [state, setState] = useState<'idle' | 'done'>('idle')
   const [errors, setErrors] = useState<string[]>([])
@@ -53,6 +57,7 @@ export default function Contact() {
     if (data.message.trim().length < 10) errs.push('Tell us a little more: write at least a sentence about what you need.')
     setErrors(errs)
     if (errs.length) return
+    trackEvent('contact_form_submit', { inquiry_type: data.kind, topic: data.topic || 'unspecified' })
     setState('done')
   }
 
@@ -101,8 +106,8 @@ export default function Contact() {
               <h2 className="metal">Your message is ready.</h2>
               <p>Choose WhatsApp for the quickest reply, or send the same message by email. Nothing is stored on this website.</p>
               <div className="row">
-                <a className="btn btn--whatsapp" href={whatsappLink} target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
-                <a className="btn btn--ghost" href={emailLink}>Send by email</a>
+              <a className="btn btn--whatsapp" href={whatsappLink} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', { source: 'contact_form', topic: data.topic || 'unspecified' })}>Send on WhatsApp</a>
+              <a className="btn btn--ghost" href={emailLink} onClick={() => trackEvent('email_click', { source: 'contact_form', topic: data.topic || 'unspecified' })}>Send by email</a>
               </div>
               <Button onClick={reset} variant="ghost">Start another</Button>
             </Glass>

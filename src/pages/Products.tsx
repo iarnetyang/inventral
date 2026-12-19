@@ -3,6 +3,7 @@ import Button from '../components/Button'
 import Glass from '../components/Glass'
 import ProductPreview from '../components/ProductPreview'
 import { products } from '../data/products'
+import { trackEvent } from '../lib/analytics'
 
 export default function Products() {
   return (
@@ -30,7 +31,7 @@ export default function Products() {
                 <ul className="product-card__features">{product.features.slice(0, 3).map((feature) => <li key={feature}>{feature}</li>)}</ul>
                 <div className="row product-card__actions">
                   <Button to={product.route}>Explore Product</Button>
-                  {product.launchUrl ? <a className="btn btn--ghost" href={product.launchUrl} target="_blank" rel="noreferrer">Launch application ↗</a> : <button className="btn btn--ghost" type="button" disabled title="Application URL not configured yet">Launch application</button>}
+                  {product.launchUrl ? <a className="btn btn--ghost" href={product.launchUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent('product_launch_click', { product: product.name, source: 'products_card' })}>Launch application ↗</a> : <button className="btn btn--ghost" type="button" disabled title="Application URL not configured yet">Launch application</button>}
                 </div>
               </div>
             </article>

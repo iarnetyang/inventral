@@ -2,6 +2,7 @@ import Button from '../components/Button'
 import Glass from '../components/Glass'
 import ProductPreview from '../components/ProductPreview'
 import { getProductByRoute } from '../data/products'
+import { trackEvent } from '../lib/analytics'
 
 type Props = { pathname: string }
 
@@ -18,7 +19,7 @@ export default function ProductDetail({ pathname }: Props) {
           <h1 className="metal">{product.name}</h1>
           <p className="lede">{product.description}</p>
           <div className="row product-detail__actions">
-            <ProductLaunchButton url={product.launchUrl} />
+            <ProductLaunchButton url={product.launchUrl} product={product.name} source="product_detail" />
             <Button to="/products" variant="ghost">All products</Button>
           </div>
           {!product.launchUrl && <p className="product-detail__note">The application URL will appear here when this independent product is ready for access.</p>}
@@ -43,14 +44,14 @@ export default function ProductDetail({ pathname }: Props) {
             <h3>{product.launchUrl ? 'Open the independent application.' : 'Application access is not published yet.'}</h3>
             <p>{product.launchUrl ? 'This button opens the product’s separate deployment. It is not merged into the Inventral Tech company website.' : 'Inventral Tech is keeping this product page available while the independent application is being developed. We will publish its application link here when it is ready.'}</p>
           </div>
-          <div className="row"><ProductLaunchButton url={product.launchUrl} /></div>
+          <div className="row"><ProductLaunchButton url={product.launchUrl} product={product.name} source="product_status" /></div>
         </Glass>
       </section>
     </div>
   )
 }
 
-function ProductLaunchButton({ url }: { url: string | undefined }) {
+function ProductLaunchButton({ url, product, source }: { url: string | undefined; product: string; source: string }) {
   if (!url) return <button className="btn btn--primary" type="button" disabled title="Application URL not configured yet">Launch application</button>
-  return <a className="btn btn--primary" href={url} target="_blank" rel="noreferrer">Launch application <span aria-hidden>↗</span></a>
+  return <a className="btn btn--primary" href={url} target="_blank" rel="noreferrer" onClick={() => trackEvent('product_launch_click', { product, source })}>Launch application <span aria-hidden>↗</span></a>
 }

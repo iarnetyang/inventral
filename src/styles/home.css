@@ -28,6 +28,7 @@
 .hero__pillars { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 54px; padding-top: 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
 .hero__pillars span { display: inline-flex; align-items: center; gap: 10px; }
 .hero__pillars i { width: 7px; height: 7px; border-radius: 50%; background: var(--p-hi); box-shadow: 0 0 12px var(--p); }
+.hero__trust { margin-top: 22px; color: var(--dim); font-size: .9rem; max-width: 58ch; }
 @media (max-width: 900px) { .hero { padding-top: 112px; } .hero__grid { grid-template-columns: 1fr; } .hero h1 { max-width: 12ch; } .scene { width: min(100%, 440px); margin-top: 8px; } }
 
 /* Scene */

@@ -8,6 +8,7 @@ import Button from '../components/Button'
 import { artById } from '../components/Art'
 import { HmgSite, SmartRentalsApp } from '../components/Mockups'
 import ProductPreview from '../components/ProductPreview'
+import { trackEvent } from '../lib/analytics'
 import { process, services, team } from '../data/content'
 
 function Capabilities() {
@@ -57,7 +58,7 @@ function WifiShowcase() {
         <h3>Inventral Wi-Fi</h3>
         <p>A multi-tenant Wi-Fi billing and network management platform for hotspot businesses, ISPs and network operators.</p>
         <ul><li>MikroTik network management</li><li>Packages, vouchers and M-Pesa access</li><li>Analytics across locations and businesses</li></ul>
-        <div className="row"><Button to="/products/inventral-wifi">Explore Inventral Wi-Fi</Button><a className="btn btn--ghost" href="https://invwifi-bfytxgrn.manus.space/" target="_blank" rel="noreferrer">Visit Platform ↗</a></div>
+        <div className="row"><Button to="/products/inventral-wifi">Explore Inventral Wi-Fi</Button><a className="btn btn--ghost" href="https://invwifi-bfytxgrn.manus.space/" target="_blank" rel="noreferrer" onClick={() => trackEvent('product_launch_click', { product: 'Inventral Wi-Fi', source: 'homepage_feature' })}>Start using Inventral Wi-Fi ↗</a></div>
       </div>
       <div className="wifi-home-feature__preview"><ProductPreview kind="wifi" /></div>
     </div>
@@ -72,17 +73,18 @@ export default function Home() {
         <div className="wrap hero__grid">
           <div>
             <Reveal><span className="pill" style={{ marginBottom: 28 }}><i />Innovating Africa's Digital Future</span></Reveal>
-            <h1 className="metal">Engineering Tomorrow. Today.</h1>
-            <p className="hero__intro">Inventral Tech designs software for clients and builds digital products of its own. From platforms to connected devices, we turn real problems into working technology.</p>
+            <h1 className="metal">We build software for businesses and products for Africa’s digital future.</h1>
+            <p className="hero__intro">Inventral Tech helps organisations work better through practical software, websites and digital platforms. We also build and own products for property, connectivity and commerce.</p>
             <div className="row hero__cta">
-              <Button to="/contact">Start a project</Button>
-              <Button to="/products" variant="ghost">Explore our products</Button>
+              <Button to="/contact?intent=quote">Request a quote</Button>
+              <Button to="/contact?intent=demo" variant="ghost">Book a demo</Button>
             </div>
             <div className="hero__pillars">
               <span><i />Solutions for clients</span>
               <span><i />Products we own</span>
               <span><i />Research into what is next</span>
             </div>
+            <p className="hero__trust">For growing businesses, hotspot operators, property teams and organisations that need technology to work in the real world.</p>
           </div>
           <CoreScene />
         </div>
@@ -102,7 +104,7 @@ export default function Home() {
             <div className="side__art side__art--code" aria-hidden>
               <i className="hi" style={{ width: '72%' }} /><i style={{ width: '90%' }} /><i style={{ width: '54%' }} /><i className="hi" style={{ width: '38%' }} />
             </div>
-            <div className="row"><Button to="/solutions" variant="ghost">See solutions</Button></div>
+            <div className="row"><Button to="/contact?intent=quote" variant="ghost">Discuss a custom system</Button></div>
           </Glass>
           <Glass className="side">
             <div>

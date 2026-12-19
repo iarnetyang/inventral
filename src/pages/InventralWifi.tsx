@@ -2,6 +2,8 @@ import Button from '../components/Button'
 import Glass from '../components/Glass'
 import ProductPreview from '../components/ProductPreview'
 import { getProduct } from '../data/products'
+import LeadForm from '../components/LeadForm'
+import { trackEvent } from '../lib/analytics'
 
 const product = getProduct('wifi-billing')!
 const platformUrl = product.launchUrl
@@ -28,8 +30,8 @@ export default function InventralWifi() {
           <h1 className="metal">Run Wi-Fi as a business.</h1>
           <p className="lede">Inventral Wi-Fi is a multi-tenant Wi-Fi billing and network management SaaS platform designed for hotspot businesses, ISPs and network operators.</p>
           <div className="row product-detail__actions">
-            {platformUrl && <a className="btn btn--primary" href={platformUrl} target="_blank" rel="noreferrer">Visit Platform <span aria-hidden>↗</span></a>}
-            <Button to="/contact?product=wifi-billing" variant="ghost">Get Started</Button>
+            {platformUrl && <a className="btn btn--primary" href={platformUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent('product_launch_click', { product: 'Inventral Wi-Fi', source: 'product_hero' })}>Start using Inventral Wi-Fi <span aria-hidden>↗</span></a>}
+            <Button to="/contact?product=wifi-billing&intent=demo" variant="ghost">Get Started</Button>
           </div>
           <p className="product-detail__note">The platform opens separately from the Inventral Tech company website.</p>
         </div>
@@ -69,6 +71,10 @@ export default function InventralWifi() {
       </section>
 
       <section className="section wrap" style={{ paddingTop: 0 }}>
+        <LeadForm product="Inventral Wi-Fi" prompt="Tell us where you want to improve your Wi-Fi business." />
+      </section>
+
+      <section className="section wrap" style={{ paddingTop: 0 }}>
         <Glass spot={false} className="status product-detail__status">
           <div>
             <span className="pill"><i />Live application</span>
@@ -76,8 +82,8 @@ export default function InventralWifi() {
             <p>Open the independent platform to learn more and get started. It remains a separate application with its own deployment and product roadmap.</p>
           </div>
           <div className="row">
-            {platformUrl && <a className="btn btn--primary" href={platformUrl} target="_blank" rel="noreferrer">Visit Platform <span aria-hidden>↗</span></a>}
-            <Button to="/contact?product=wifi-billing" variant="ghost">Talk to Inventral</Button>
+            {platformUrl && <a className="btn btn--primary" href={platformUrl} target="_blank" rel="noreferrer" onClick={() => trackEvent('product_launch_click', { product: 'Inventral Wi-Fi', source: 'product_status' })}>Start using Inventral Wi-Fi <span aria-hidden>↗</span></a>}
+            <Button to="/contact?product=wifi-billing&intent=demo" variant="ghost">Talk to Inventral</Button>
           </div>
         </Glass>
       </section>
