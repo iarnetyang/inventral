@@ -39,7 +39,12 @@ jobs:
         run: npm run build
 
       - name: Support direct SPA routes
-        run: cp dist/index.html dist/404.html
+        run: |
+          cp dist/index.html dist/404.html
+          for route in about team solutions products smart-rentals wifi-billing inventral-pos projects research contact products/inventral-wifi; do
+            mkdir -p "dist/$route"
+            cp dist/index.html "dist/$route/index.html"
+          done
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
