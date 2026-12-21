@@ -24,7 +24,15 @@ export default function ProductDetail({ pathname }: Props) {
           </div>
           {!product.launchUrl && <p className="product-detail__note">The application URL will appear here when this independent product is ready for access.</p>}
         </div>
-        <div className="pp-stage product-detail__preview"><ProductPreview kind={product.preview} /><p className="case-note">Interface preview for the {product.name} product. This preview does not connect to the application.</p></div>
+        <div className="pp-stage product-detail__preview">
+          {product.key === 'inventral-pos' ? (
+            <figure className="product-detail__image-preview">
+              <img src="/inventral-pos-dashboard.png" alt="Inventral POS sign-in workspace for retail operations, sales and inventory management" />
+              <figcaption>Inventral POS — a retail operations workspace for sales, stock and business decisions.</figcaption>
+            </figure>
+          ) : <ProductPreview kind={product.preview} />}
+          <p className="case-note">Interface preview for the {product.name} product. This preview does not connect to the application.</p>
+        </div>
       </section>
 
       <section className="section wrap" style={{ paddingTop: 0 }}>

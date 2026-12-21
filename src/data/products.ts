@@ -59,7 +59,7 @@ export const products: Product[] = [
     audience: 'Retailers and growing businesses that want a dependable view of sales and inventory.',
     features: ['Sales and receipts', 'Inventory management', 'Product and pricing control', 'Operational reporting'],
     preview: 'pos',
-    launchUrl: configuredUrl(import.meta.env.VITE_INVENTRAL_POS_URL),
+    launchUrl: configuredUrl(import.meta.env.VITE_INVENTRAL_POS_URL) ?? 'https://inventralpos-uccsjzyv.manus.space/',
   },
 ]
 

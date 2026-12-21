@@ -173,6 +173,9 @@
 .product-detail__actions { margin-top: 32px; }
 .product-detail__note { margin-top: 14px; color: var(--dim); font-size: .84rem; max-width: 48ch; }
 .product-detail__preview .product-preview { margin-bottom: 12px; }
+.product-detail__image-preview { margin: 0 0 12px; }
+.product-detail__image-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--line2); border-radius: 22px; box-shadow: 0 30px 70px -34px rgb(192 132 252 / 0.62), 0 18px 44px -28px #000; }
+.product-detail__image-preview figcaption { margin-top: 12px; color: var(--dim); font-size: .82rem; text-align: center; }
 .product-detail__features > * { border-color: color-mix(in srgb, var(--product-accent) 26%, var(--line)); }
 .product-detail__status { --acc: var(--product-accent); border-color: color-mix(in srgb, var(--product-accent) 35%, transparent); }
 .product-detail__status .pill { margin-bottom: 14px; }
