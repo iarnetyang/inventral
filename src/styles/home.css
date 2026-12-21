@@ -116,6 +116,8 @@
 .wifi-home-feature__text li { display: flex; gap: 12px; align-items: baseline; }
 .wifi-home-feature__text li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--acc); box-shadow: 0 0 12px var(--acc); transform: translateY(-1px); }
 .wifi-home-feature__preview { min-width: 0; }
+.wifi-home-feature__preview img { display: block; width: 100%; height: auto; border: 1px solid var(--line2); border-radius: 22px; box-shadow: 0 28px 70px -34px rgb(96 165 250 / 0.7), 0 18px 44px -28px #000; }
+.wifi-home-feature__preview figcaption { margin-top: 12px; color: var(--dim); font-size: .82rem; text-align: center; }
 @media (max-width: 960px) { .wifi-home-feature { grid-template-columns: 1fr; } .wifi-home-feature__preview { order: -1; } }
 
 /* Projects teaser */

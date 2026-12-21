@@ -7,7 +7,6 @@ import Reveal from '../components/Reveal'
 import Button from '../components/Button'
 import { artById } from '../components/Art'
 import { HmgSite, SmartRentalsApp } from '../components/Mockups'
-import ProductPreview from '../components/ProductPreview'
 import { trackEvent } from '../lib/analytics'
 import { process, services, team } from '../data/content'
 
@@ -60,7 +59,13 @@ function WifiShowcase() {
         <ul><li>MikroTik network management</li><li>Packages, vouchers and M-Pesa access</li><li>Analytics across locations and businesses</li></ul>
         <div className="row"><Button to="/products/inventral-wifi">Explore Inventral Wi-Fi</Button><a className="btn btn--ghost" href="https://invwifi-bfytxgrn.manus.space/" target="_blank" rel="noreferrer" onClick={() => trackEvent('product_launch_click', { product: 'Inventral Wi-Fi', source: 'homepage_feature' })}>Start using Inventral Wi-Fi ↗</a></div>
       </div>
-      <div className="wifi-home-feature__preview"><ProductPreview kind="wifi" /></div>
+      <figure className="wifi-home-feature__preview">
+        <img
+          src="/inventral-wifi-dashboard.png"
+          alt="Inventral Wi-Fi dashboard showing hotspot revenue, active connections, customers, vouchers and network status"
+        />
+        <figcaption>Inventral Wi-Fi dashboard — billing, network activity and business reporting in one view.</figcaption>
+      </figure>
     </div>
   )
 }
