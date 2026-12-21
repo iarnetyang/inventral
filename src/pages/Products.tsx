@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import Button from '../components/Button'
 import Glass from '../components/Glass'
-import ProductPreview from '../components/ProductPreview'
 import { products } from '../data/products'
 import { trackEvent } from '../lib/analytics'
 
@@ -23,7 +22,9 @@ export default function Products() {
         <div className="products-grid">
           {products.map((product) => (
             <article key={product.key} className="product-card" style={{ ['--product-accent' as string]: product.accent }}>
-              <div className="product-card__preview"><ProductPreview kind={product.preview} /></div>
+              <div className="product-card__preview">
+                <img src={product.screenshot} alt={`${product.name} product interface preview`} />
+              </div>
               <div className="product-card__body">
                 <span className="pill"><i />{product.statusLabel}</span>
                 <h2 className="metal">{product.name}</h2>

@@ -13,6 +13,7 @@ export type Product = {
   audience: string
   features: string[]
   preview: 'rentals' | 'wifi' | 'pos'
+  screenshot: string
   launchUrl: string | undefined
 }
 
@@ -31,6 +32,7 @@ export const products: Product[] = [
     audience: 'Property owners, managers and letting teams who need a clearer view of their units and monthly rent.',
     features: ['Property operations', 'Tenant management', 'Rent tracking', 'Administration'],
     preview: 'rentals',
+    screenshot: '/smart-rentals-dashboard.png',
     launchUrl: configuredUrl(import.meta.env.VITE_SMART_RENTALS_URL) ?? 'https://smartrent-6xyv6lm3.manus.space/',
   },
   {
@@ -45,6 +47,7 @@ export const products: Product[] = [
     audience: 'Hotspot owners, cyber cafés, hostels, apartments, restaurants, Wi-Fi resellers, ISPs and network operators.',
     features: ['MikroTik router and network management', 'Wi-Fi packages, pricing and bandwidth controls', 'Bulk voucher generation and management', 'M-Pesa payments and automated access', 'Customer, staff and session management', 'Sales analytics and business reports', 'Multi-location and multi-business support'],
     preview: 'wifi',
+    screenshot: '/inventral-wifi-dashboard.png',
     launchUrl: configuredUrl(import.meta.env.VITE_WIFI_BILLING_URL) ?? 'https://invwifi-bfytxgrn.manus.space/',
   },
   {
@@ -59,6 +62,7 @@ export const products: Product[] = [
     audience: 'Retailers and growing businesses that want a dependable view of sales and inventory.',
     features: ['Sales and receipts', 'Inventory management', 'Product and pricing control', 'Operational reporting'],
     preview: 'pos',
+    screenshot: '/inventral-pos-dashboard.png',
     launchUrl: configuredUrl(import.meta.env.VITE_INVENTRAL_POS_URL) ?? 'https://inventralpos-uccsjzyv.manus.space/',
   },
 ]
