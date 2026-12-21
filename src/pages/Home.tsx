@@ -6,7 +6,7 @@ import Glass from '../components/Glass'
 import Reveal from '../components/Reveal'
 import Button from '../components/Button'
 import { artById } from '../components/Art'
-import { HmgSite, SmartRentalsApp } from '../components/Mockups'
+import { HmgSite } from '../components/Mockups'
 import { trackEvent } from '../lib/analytics'
 import { process, services, team } from '../data/content'
 
@@ -41,9 +41,13 @@ function Showcase() {
           <ul><li>Property operations</li><li>Tenant management</li><li>Rent tracking</li><li>Administration</li></ul>
           <div className="row"><Button to="/smart-rentals">Explore Smart Rentals</Button></div>
         </div>
-        <div className="pp-stage" style={{ ['--accglow' as string]: 'rgb(52 211 169 / 0.28)' }}>
-          <SmartRentalsApp />
-        </div>
+        <figure className="psw__preview">
+          <img
+            src="/smart-rentals-dashboard.png"
+            alt="Smart Rentals product dashboard showing property management and rental operations"
+          />
+          <figcaption>Smart Rentals — property operations, tenant management and rent tracking in one workspace.</figcaption>
+        </figure>
       </div>
     </div>
   )
